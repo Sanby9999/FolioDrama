@@ -2,12 +2,13 @@
 <article
   class="card{{ if $d.recommended }} is-recommended{{ end }}"
   data-recommended="{{ $d.recommended }}"
+  data-popular="{{ $d.popular }}"
   data-genre="{{ $d.genre }}"
   data-has-ost="{{ if $d.ost }}true{{ else }}false{{ end }}"
   data-search="{{ lower (printf "%s %s %s %s %s %s" $d.title $d.genre $d.male_lead $d.female_lead $d.synopsis $d.review) }}"
 >
   {{ if $d.recommended }}<span class="badge">👑 推薦</span>{{ end }}
-  <h2>{{ $d.title }}</h2>
+  <h2>{{ if $d.popular }}💯 {{ end }}{{ $d.title }}</h2>
 
   {{ with $d.genre }}
   <div class="tags">

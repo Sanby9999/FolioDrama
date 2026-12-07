@@ -21,9 +21,10 @@ SHEET_TAB = os.environ.get("SHEET_TAB", "工作表1")  # 換成妳實際的分�
 RANGE = f"{SHEET_TAB}!A2:I"  # 第一列是標題,從第二列開始讀,A~I 共 9 欄
 OUTPUT_PATH = "data/dramas.json"
 
-# 對應 Sheet 欄位順序:是否推薦、劇名、類型、男主角、女主角、劇情說明、觀看心得、OST、OST連結(YouTube)
+# 對應 Sheet 欄位順序:標記、劇名、類型、男主角、女主角、劇情說明、觀看心得、OST、OST連結(YouTube)
+# A 欄(標記)一格可以同時放多個 icon,各自代表不同意義:👑 推薦、💯 熱門
 COLUMNS = [
-    "recommended",
+    "marks",
     "title",
     "genre",
     "male_lead",
@@ -51,13 +52,16 @@ def fetch_rows() -> list[list[str]]:
 
 
 def rows_to_records(rows: list[list[str]]) -> list[dict]:
-    """把每一列轉成 dict,並把「是否推薦」轉成布林值。"""
+    """把每一列轉成 dict,並把 A 欄的標記 icon 各自拆成布林值。"""
     records = []
     for row in rows:
         # 補齊缺的欄位,避免某列漏填、Sheets API 回傳的陣列較短時 index 出錯
         padded = row + [""] * (len(COLUMNS) - len(row))
         record = dict(zip(COLUMNS, padded))
-        record["recommended"] = bool(record["recommended"].strip())
+        # A 欄可以同時含多個 icon,所以各自獨立判斷,彼此不互斥
+        marks = record.pop("marks", "")
+        record["recommended"] = "👑" in marks
+        record["popular"] = "💯" in marks
         records.append(record)
     return records
 
