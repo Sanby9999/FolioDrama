@@ -3,6 +3,7 @@
   class="card{{ if $d.recommended }} is-recommended{{ end }}"
   data-recommended="{{ $d.recommended }}"
   data-genre="{{ $d.genre }}"
+  data-has-ost="{{ if $d.ost }}true{{ else }}false{{ end }}"
   data-search="{{ lower (printf "%s %s %s %s %s %s" $d.title $d.genre $d.male_lead $d.female_lead $d.synopsis $d.review) }}"
 >
   {{ if $d.recommended }}<span class="badge">👑 推薦</span>{{ end }}

@@ -1,6 +1,7 @@
 (function () {
   var search = document.getElementById("search");
   var onlyRecommended = document.getElementById("onlyRecommended");
+  var onlyWithOst = document.getElementById("onlyWithOst");
   var chips = document.querySelectorAll(".chip");
   var cards = document.querySelectorAll(".card");
   var emptyState = document.getElementById("emptyState");
@@ -9,6 +10,7 @@
   function applyFilters() {
     var q = search.value.trim().toLowerCase();
     var recOnly = onlyRecommended.checked;
+    var ostOnly = onlyWithOst.checked;
     var visibleCount = 0;
 
     cards.forEach(function (card) {
@@ -18,7 +20,8 @@
       var matchesGenre = activeGenre === "all" || genres.indexOf(activeGenre) !== -1;
       var matchesSearch = !q || (card.dataset.search || "").indexOf(q) !== -1;
       var matchesRec = !recOnly || card.dataset.recommended === "true";
-      var show = matchesGenre && matchesSearch && matchesRec;
+      var matchesOst = !ostOnly || card.dataset.hasOst === "true";
+      var show = matchesGenre && matchesSearch && matchesRec && matchesOst;
       card.style.display = show ? "" : "none";
       if (show) visibleCount++;
     });
@@ -37,6 +40,7 @@
 
   search.addEventListener("input", applyFilters);
   onlyRecommended.addEventListener("change", applyFilters);
+  onlyWithOst.addEventListener("change", applyFilters);
 
   var backToTop = document.getElementById("backToTop");
   if (backToTop) {
